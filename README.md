@@ -1,86 +1,109 @@
 # Google Apps Script Git 管理テンプレート
 
 clasp（Google Apps Script CLI）を使って GAS プロジェクトをローカルで Git 管理するためのテンプレートリポジトリです。
+Node.js と Yarn を使用して環境を構築します。
 
-## 必要なもの
+## 開発環境のセットアップ
 
-- [Node.js](https://nodejs.org/) (npm が使える環境)
-- Googleアカウント
+本プロジェクトでは Node.js (v24) と Yarn を使用します。
+以下の手順で開発環境を構築してください。
 
-## 初期セットアップ
-
-### 1. clasp のインストール
+### 1. nodenv のインストール (Homebrew / Linuxbrew)
 
 ```sh
-npm install -g @google/clasp
+brew update
+brew install nodenv
 ```
 
-### 2. Google アカウントでログイン
+シェル設定ファイル（`.bashrc`, `.zshrc` 等）に以下を追記し、シェルを再起動または `source` してください：
+```sh
+eval "$(nodenv init -)"
+```
+
+### 2. Node.js (v24.14.0) のインストール
 
 ```sh
-clasp login
+nodenv install 24.14.0
+nodenv local 24.14.0
+```
+
+### 3. Yarn のインストール (npm 経由)
+
+```sh
+npm install -g yarn
+```
+
+### 4. 依存関係のインストール (@google/clasp, eslint, prettier 等)
+
+```sh
+yarn install
+```
+
+## Google Apps Script のセットアップ
+
+### 1. Google アカウントでログイン
+
+```sh
+yarn login
 ```
 
 ブラウザが開き、Google アカウントでの認証を求められます。
 
-### 3. 新しい GAS プロジェクトを作成
+### 2. GAS プロジェクトの作成または紐付け
 
+**新規作成の場合:**
 ```sh
-clasp create --type standalone --title "プロジェクト名"
+yarn create --title "プロジェクト名" --type standalone
 ```
 
-実行すると、`.clasp.json` に `scriptId` が自動的に設定されます。
-
-> **既存プロジェクトに紐付ける場合**
-> `.clasp.json` の `scriptId` を既存の GAS プロジェクトの ID に書き換えてください。
-
-### 4. コードをプッシュ
-
+**既存プロジェクトの場合:**
 ```sh
-clasp push
+yarn clone <SCRIPT_ID>
 ```
 
-### 5. ブラウザで GAS エディタを開く
+実行すると、`.clasp.json` が作成されます。
+
+### 3. コードをプッシュ
 
 ```sh
-clasp open
+yarn push
 ```
 
 ## 開発ワークフロー
 
 | 操作 | コマンド |
 |------|---------|
-| ローカル → GAS へ反映 | `clasp push` |
-| GAS → ローカルへ反映 | `clasp pull` |
-| ログを確認 | `clasp logs` |
+| ローカル → GAS へ反映 | `yarn push` |
+| 変更監視＆自動プッシュ | `yarn push:watch` |
+| GAS → ローカルへ反映 | `yarn pull` |
+| ブラウザで開く | `yarn open` |
+| 静的解析 (Lint) | `yarn lint` |
+| 自動修正 (Fix) | `yarn lint:fix` |
+| フォーマット | `yarn format` |
 
-## スクリプトプロパティの設定
+## Agent Skills
 
-API キーや URL などの秘匿情報はスクリプトプロパティで管理します。
+このプロジェクトには、AI Agent で使用できる便利なスキルが含まれています。
 
-1. GAS エディタ左サイドバーの「プロジェクトの設定」(歯車アイコン) をクリック
-2. 「スクリプト プロパティ」セクションでキーと値を追加
+- **`gas-init`**: 環境構築・初期化ガイド
+- **`gas-quality`**: コード品質チェック (Lint/Test) ガイド
+- **`gas-release`**: バージョン作成・デプロイガイド
 
-スクリプト内では以下のように取得できます:
-
-```js
-const value = PropertiesService.getScriptProperties().getProperty('KEY_NAME');
-```
+使用例:
+> "プロジェクトの初期化を手伝って" -> `gas-init` が起動
+> "コードの品質をチェックして" -> `gas-quality` が起動
 
 ## リポジトリ構成
 
 ```
 .
 ├── appsscript.json       # GAS プロジェクト設定
+├── package.json          # npm スクリプトと依存関係
 ├── .clasp.json           # clasp 設定 (scriptId を含む / .gitignore 推奨)
+├── eslint.config.mjs     # ESLint 設定
 ├── JapaneseHoliday.gs    # サンプル: 日本の祝日取得
+├── .github/skills/       # Agent Skills
 └── README.md             # このファイル
 ```
 
 > サンプルスクリプトの詳細は各ファイルのコメントを参照してください。
-> Redash 連携スクリプトの詳細は [README_REDASH.md](README_REDASH.md) を参照してください。
-
-## 参考リンク
-
-- [clasp - Google Apps Script CLI](https://github.com/google/clasp)
-- [Google Apps Script ドキュメント](https://developers.google.com/apps-script)

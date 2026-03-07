@@ -1,0 +1,31 @@
+{
+  "name": "gas-template",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/aneal06/gas-template.git",
+  "author": "hiromi <hiromi.mawjpa@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "login": "clasp login",
+    "logout": "clasp logout",
+    "create": "clasp create",
+    "clone": "clasp clone",
+    "pull": "clasp pull",
+    "push": "clasp push",
+    "push:watch": "clasp push --watch",
+    "open": "clasp open",
+    "deploy": "clasp deploy",
+    "undeploy": "clasp undeploy",
+    "versions": "clasp versions",
+    "version": "clasp version",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.2.0",
+    "eslint": "^10.0.3",
+    "eslint-plugin-googleappsscript": "^1.0.5",
+    "prettier": "^3.8.1"
+  }
+}
